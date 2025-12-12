@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> live classes</title>
+<style>
+  /* General styles */
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0a0a0a;
+    color: #fff;
+    scroll-behavior: smooth;
+  }
+  section {
+    min-height: 100vh;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Home Section */
+  #home {
+    background-color: #0a0a0a;
+  }
+  #home h1 {
+    font-size: 4em;
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 30px #00f0ff;
+    animation: flicker 2s infinite;
+  }
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.5; }
+  }
+  .btn {
+    margin-top: 40px;
+    padding: 15px 30px;
+    font-size: 1.5em;
+    color: #00f0ff;
+    text-decoration: none;
+    border: 2px solid #00f0ff;
+    border-radius: 10px;
+    transition: 0.3s;
+  }
+  .btn:hover {
+    background-color: #00f0ff;
+    color: #000;
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+  }
+
+  /* Courses Section */
+  #courses {
+    background-color: #0a0a0a;
+  }
+  #courses h1 {
+    color: #ff00f7;
+    text-shadow: 0 0 10px #ff00f7, 0 0 20px #ff00f7, 0 0 30px #ff00f7;
+  }
+  .course {
+    margin: 30px 0;
+    padding: 20px;
+    border: 2px solid #00f0ff;
+    border-radius: 10px;
+    transition: 0.3s;
+    width: 300px;
+  }
+  .course:hover {
+    box-shadow: 0 0 20px #ff00f7, 0 0 40px #00f0ff;
+  }
+  .course h2 { color: #00f0ff; }
+  .course ul { list-style: none; padding-left: 0; }
+  .course li { margin: 5px 0; }
+  .fees { margin-top: 10px; font-weight: bold; color: #ff00f7; }
+
+  /* Admission Section */
+  #admission {
+    background-color: #0a0a0a;
+  }
+  #admission h1 {
+    color: #ff00f7;
+    text-shadow: 0 0 10px #ff00f7, 0 0 20px #ff00f7;
+    margin-bottom: 30px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+  }
+  input, select {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 2px solid #ff00f7;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: #fff;
+    font-size: 1em;
+  }
+  input[type="submit"] {
+    background-color: #ff00f7;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  input[type="submit"]:hover {
+    box-shadow: 0 0 20px #ff00f7, 0 0 40px #ff00f7;
+  }
+
+  /* Navigation Links */
+  nav {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 15px;
+  }
+  nav a {
+    color: #00f0ff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    border: 1px solid #00f0ff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+  nav a:hover {
+    background-color: #00f0ff;
+    color: #000;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#courses">Courses</a>
+  <a href="#admission">Admission</a>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+  <h1> live classes</h1>
+  <a href="#courses" class="btn">View Courses</a>
+</section>
+
+<!-- Courses Section -->
+<section id="courses">
+  <h1>Our Courses</h1>
+
+  <div class="course">
+    <h2>CIT</h2>
+    <ul>
+      <li>Computer Fundamentals</li>
+      <li>Networking Basics</li>
+      <li>Database Management</li>
+      <li>Programming (Python, C++)</li>
+      <li>Cybersecurity Basics</li>
+    </ul>
+    <div class="fees">Fee: 5000</div>
+  </div>
+
+  <div class="course">
+    <h2>Web Development</h2>
+    <ul>
+      <li>HTML, CSS, JS</li>
+      <li>React & Node.js</li>
+      <li>Responsive Design</li>
+      <li>API Integration</li>
+      <li>Website Deployment</li>
+    </ul>
+    <div class="fees">Fee: 15000</div>
+  </div>
+
+  <div class="course">
+    <h2>Graphics Designing</h2>
+    <ul>
+      <li>Photoshop Basics</li>
+      <li>Illustrator</li>
+      <li>UI/UX Design</li>
+      <li>Animation & Motion Graphics</li>
+      <li>Branding & Logo Design</li>
+    </ul>
+    <div class="fees">Fee: 18000</div>
+  </div>
+</section>
+
+<!-- Admission Section -->
+<section id="admission">
+  <h1>Admission Form</h1>
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <select required>
+      <option value="">Select Course</option>
+      <option value="CIT">CIT</option>
+      <option value="Web Development">Web Development</option>
+      <option value="Graphics Designing">Graphics Designing</option>
+    </select>
+    <label>Preferred Class Days:</label>
+    <select multiple required>
+      <option value="Tuesday">Tuesday</option>
+      <option value="Thursday">Thursday</option>
+      <option value="Saturday">Saturday</option>
+    </select>
+    <input type="submit" value="Submit">
+  </form>
+</section>
+
+</body>
+</html>
